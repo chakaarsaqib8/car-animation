@@ -1,0 +1,547 @@
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow: hidden;
+        background: linear-gradient(
+          to bottom,
+          #87ceeb 0%,
+          #b0e0e6 40%,
+          #e0f6ff 100%
+        );
+        height: 100vh;
+        position: relative;
+      }
+
+      /* City Scroll Wrapper - */
+      .city-scroll-wrapper {
+        position: absolute;
+        bottom: 150px;
+        width: 400%;
+        height: 320px;
+        display: flex;
+        animation: cityMove 15s linear infinite;
+      }
+
+      @keyframes cityMove {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* City Scroll - each set 100% width */
+      .city-scroll {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 20px;
+      }
+
+      /* Buildings with gaps and realistic details */
+      .building {
+        position: relative;
+        background: linear-gradient(
+          to right,
+          #4a4a4a 0%,
+          #3a3a3a 50%,
+          #2c2c2c 100%
+        );
+        box-shadow: inset -15px 0 30px rgba(0, 0, 0, 0.4),
+          5px 0 15px rgba(0, 0, 0, 0.3);
+        margin: 0 20px;
+        border-radius: 2px 2px 0 0;
+      }
+
+      .building::after {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: 0;
+        width: 100%;
+        height: 8px;
+        background: #1a1a1a;
+        border-radius: 2px 2px 0 0;
+      }
+
+      .building1 {
+        width: 150px;
+        height: 280px;
+      }
+      .building2 {
+        width: 180px;
+        height: 360px;
+        background: linear-gradient(
+          to right,
+          #5a5a5a 0%,
+          #4a4a4a 50%,
+          #3a3a3a 100%
+        );
+      }
+      .building3 {
+        width: 140px;
+        height: 240px;
+        background: linear-gradient(
+          to right,
+          #4a4a4a 0%,
+          #3a3a3a 50%,
+          #2c2c2c 100%
+        );
+      }
+      .building4 {
+        width: 200px;
+        height: 320px;
+        background: linear-gradient(
+          to right,
+          #6a6a6a 0%,
+          #5a5a5a 50%,
+          #4a4a4a 100%
+        );
+      }
+      .building5 {
+        width: 160px;
+        height: 300px;
+        background: linear-gradient(
+          to right,
+          #4a4a4a 0%,
+          #3a3a3a 50%,
+          #2c2c2c 100%
+        );
+      }
+      .building6 {
+        width: 190px;
+        height: 380px;
+        background: linear-gradient(
+          to right,
+          #5a5a5a 0%,
+          #4a4a4a 50%,
+          #3a3a3a 100%
+        );
+      }
+      .building7 {
+        width: 170px;
+        height: 260px;
+        background: linear-gradient(
+          to right,
+          #4a4a4a 0%,
+          #3a3a3a 50%,
+          #2c2c2c 100%
+        );
+      }
+      .building8 {
+        width: 180px;
+        height: 340px;
+        background: linear-gradient(
+          to right,
+          #6a6a6a 0%,
+          #5a5a5a 50%,
+          #4a4a4a 100%
+        );
+      }
+      .building9 {
+        width: 200px;
+        height: 310px;
+        background: linear-gradient(
+          to right,
+          #5a5a5a 0%,
+          #4a4a4a 50%,
+          #3a3a3a 100%
+        );
+      }
+      .building10 {
+        width: 160px;
+        height: 270px;
+        background: linear-gradient(
+          to right,
+          #4a4a4a 0%,
+          #3a3a3a 50%,
+          #2c2c2c 100%
+        );
+      }
+
+      /* Antenna on some buildings */
+      .building2::before,
+      .building4::before,
+      .building6::before,
+      .building8::before {
+        content: "";
+        position: absolute;
+        top: -35px;
+        left: 30%;
+        width: 3px;
+        height: 25px;
+        background: linear-gradient(to top, #666, #999);
+        border-radius: 2px;
+      }
+
+      .building2::before {
+        left: 20%;
+      }
+      .building4::before {
+        left: 70%;
+        height: 30px;
+      }
+      .building6::before {
+        left: 50%;
+        height: 35px;
+      }
+      .building8::before {
+        left: 40%;
+      }
+
+      /* Windows */
+      .windows {
+        position: absolute;
+        width: 100%;
+        padding: 12px;
+        top: 0;
+      }
+
+      .window-row {
+        margin-bottom: 8px;
+        text-align: center;
+      }
+
+      .window {
+        width: 22px;
+        height: 22px;
+        background: linear-gradient(
+          135deg,
+          #ffe4b5 0%,
+          #ffd700 50%,
+          #ffa500 100%
+        );
+        margin: 4px 3px;
+        display: inline-block;
+        border: 1px solid #222;
+        border-radius: 2px;
+        position: relative;
+        box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.6),
+          0 2px 4px rgba(0, 0, 0, 0.4);
+      }
+
+      .window.dark {
+        background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 50%, #000 100%);
+      }
+
+      .window::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 1px;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+      }
+
+      .window::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        height: 1px;
+        background: rgba(0, 0, 0, 0.3);
+      }
+
+      /* Road */
+      .road {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 150px;
+        background: linear-gradient(
+          to bottom,
+          #3a3a3a 0%,
+          #2c2c2c 50%,
+          #1a1a1a 100%
+        );
+        border-top: 4px solid #555;
+      }
+
+      /* Road Markings - */
+      .road-wrapper {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 150px;
+        overflow: hidden;
+      }
+
+      .road-scroll {
+        position: absolute;
+        width: 200%;
+        height: 100%;
+        display: flex;
+        animation: cityMove 15s linear infinite;
+      }
+
+      .road-segment {
+        width: 100%;
+        height: 100%;
+        flex-shrink: 0;
+        background: linear-gradient(
+          to bottom,
+          #3a3a3a 0%,
+          #2c2c2c 50%,
+          #1a1a1a 100%
+        );
+        border-top: 4px solid #555;
+        position: relative;
+      }
+
+      /* Road Markings - */
+      .road-marking {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        height: 5px;
+        background: repeating-linear-gradient(
+          to right,
+          #ffff00 0px,
+          #ffff00 50px,
+          transparent 50px,
+          transparent 100px
+        );
+        animation: markingMove 0.75s linear infinite;
+      }
+
+      @keyframes markingMove {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-100px);
+        }
+      }
+
+      /* Car Container - */
+      .car-container {
+        position: absolute;
+        bottom: 110px;
+        left: -300px;
+        animation: drive 15s linear infinite;
+      }
+
+      @keyframes drive {
+        0% {
+          left: -300px;
+        }
+        100% {
+          left: calc(100% + 50px);
+        }
+      }
+
+      /* Car Body */
+      .car {
+        position: relative;
+        width: 260px;
+        height: 85px;
+      }
+
+      .car-body {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 45px;
+        background: linear-gradient(
+          to bottom,
+          #e74c3c 0%,
+          #c0392b 50%,
+          #a93226 100%
+        );
+        border-radius: 8px 10px 5px 5px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .car-roof {
+        position: absolute;
+        bottom: 45px;
+        left: 50px;
+        width: 120px;
+        height: 35px;
+        background: linear-gradient(
+          to bottom,
+          #e74c3c 0%,
+          #c0392b 50%,
+          #a93226 100%
+        );
+        border-radius: 30px 30px 0 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      .window-front,
+      .window-back {
+        position: absolute;
+        bottom: 48px;
+        width: 55px;
+        height: 28px;
+        background: linear-gradient(
+          135deg,
+          #87ceeb 0%,
+          #b0e0e6 50%,
+          #87ceeb 100%
+        );
+        border: 2px solid #222;
+        border-radius: 15px 15px 0 0;
+        box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8);
+      }
+
+      .window-front {
+        left: 53px;
+        border-right: 1px solid #222;
+      }
+      .window-back {
+        left: 108px;
+        border-left: 1px solid #222;
+      }
+      .window-divider {
+        position: absolute;
+        bottom: 48px;
+        left: 108px;
+        width: 2px;
+        height: 28px;
+        background: #222;
+      }
+
+      /* Wheels */
+      .wheel {
+        position: absolute;
+        bottom: -12px;
+        width: 40px;
+        height: 40px;
+        background: radial-gradient(circle, #555 20%, #333 60%, #111 100%);
+        border-radius: 50%;
+        border: 4px solid #222;
+        animation: rotate 0.3s linear infinite;
+      }
+
+      @keyframes rotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .wheel-front {
+        left: 35px;
+      }
+      .wheel-back {
+        left: 185px;
+      }
+
+      .wheel::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 12px;
+        height: 12px;
+        background: #888;
+        border-radius: 50%;
+        border: 1px solid #666;
+      }
+
+      /* Headlights */
+      .headlight {
+        position: absolute;
+        bottom: 15px;
+        width: 25px;
+        height: 18px;
+        background: radial-gradient(
+          ellipse,
+          #ffffe0 0%,
+          #ffff00 50%,
+          #ffd700 100%
+        );
+        border-radius: 50%;
+        box-shadow: 0 0 25px #ffff00, 0 0 45px #ffff00, 0 0 65px #ffff00;
+      }
+
+      .headlight-left {
+        left: -5px;
+      }
+      .headlight-right {
+        left: 230px;
+      }
+
+      /* Taillights */
+      .taillight {
+        position: absolute;
+        bottom: 18px;
+        width: 12px;
+        height: 12px;
+        background: radial-gradient(
+          circle,
+          #ff0000 0%,
+          #8b0000 70%,
+          #660000 100%
+        );
+        border-radius: 50%;
+        box-shadow: 0 0 15px #ff0000;
+      }
+
+      .taillight-left {
+        left: 8px;
+      }
+      .taillight-right {
+        left: 240px;
+      }
+
+      /* Door Handles */
+      .door-handle {
+        position: absolute;
+        bottom: 25px;
+        width: 25px;
+        height: 5px;
+        background: linear-gradient(to bottom, #777, #555);
+        border-radius: 3px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+      }
+
+      .door-handle1 {
+        left: 75px;
+      }
+      .door-handle2 {
+        left: 160px;
+      }
+
+      /* Car Shadow */
+      .car-shadow {
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 260px;
+        height: 20px;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent);
+        border-radius: 50%;
+        filter: blur(6px);
+      }
+
+      /* Building Ground Shadow */
+      .building-shadow {
+        position: absolute;
+        bottom: 150px;
+        left: 0;
+        width: 100%;
+        height: 40px;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.25),
+          transparent
+        );
+        filter: blur(12px);
+      }
